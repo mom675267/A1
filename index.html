@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Website A - Balance</title>
+</head>
+<body>
+<h2>Website A - Balance</h2>
+<p>Balance: <span id="balance">0</span> USD</p>
+
+<input type="number" id="amount" placeholder="Enter amount">
+<button onclick="sendToB()">Send to Website B</button>
+
+<script>
+let balance = 0;
+
+// Check approved params
+const params = new URLSearchParams(window.location.search);
+if (params.get("approved") === "1") {
+  let amt = parseFloat(params.get("amount"));
+  if (!isNaN(amt)) {
+    balance += amt;
+    document.getElementById("balance").textContent = balance;
+    alert("Approved: " + amt + " USD added!");
+  }
+}
+
+// Send to B
+function sendToB() {
+  let amt = document.getElementById("amount").value;
+  if (!amt) return alert("Enter amount!");
+
+  // 👉 URL public Website B
+  let siteB = "https://username.github.io/repo-name/siteB.html"; 
+  window.location.href = siteB + "?amount=" + amt;
+}
+</script>
+</body>
+</html>
